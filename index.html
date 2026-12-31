@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đấu Trường Kỹ Thuật Ô Tô – Tuần 1 &amp; Tuần 2 (Có Ôn Tập Lý Thuyết)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-light: #273449;
+    --accent: #f59e0b;
+    --accent-hover: #d97706;
+    --blue: #38bdf8;
+    --green: #22c55e;
+    --red: #ef4444;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+  body {
+    background: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 55%, #020617 100%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+  .container {
+    width: 100%;
+    max-width: 940px;
+    background: rgba(30, 41, 59, 0.96);
+    border: 2px solid #334155;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  }
+  header {
+    text-align: center;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(245, 158, 11, 0.15);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  h1 { font-size: 1.9rem; color: #fff; margin-bottom: 6px; }
+  .subtitle { color: var(--muted); font-size: 0.98rem; }
+
+  .start-screen { text-align: center; padding: 8px 0; }
+  .input-group {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 18px 0;
+  }
+  input[type="text"], select {
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #475569;
+    background: #0f172a;
+    color: #fff;
+    font-size: 0.98rem;
+    outline: none;
+  }
+  input[type="text"] { width: 230px; }
+  input[type="text"]:focus, select:focus { border-color: var(--accent); }
+
+  .start-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  .rounds-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+    text-align: left;
+  }
+  .round-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .round-card h3 { color: var(--accent); font-size: 1.03rem; margin-bottom: 6px; }
+  .round-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.45; }
+
+  .btn {
+    background: var(--accent);
+    color: #0f172a;
+    border: none;
+    padding: 13px 26px;
+    border-radius: 12px;
+    font-size: 1.02rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.2s;
+  }
+  .btn:hover { background: var(--accent-hover); transform: translateY(-2px); }
+  .btn-blue {
+    background: rgba(56, 189, 248, 0.16);
+    color: #e0f2fe;
+    border: 2px solid var(--blue);
+    padding: 11px 22px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-blue:hover { background: rgba(56, 189, 248, 0.3); transform: translateY(-2px); }
+  .btn-secondary {
+    background: #334155;
+    color: #f1f5f9;
+    padding: 9px 16px;
+    font-size: 0.92rem;
+    border-radius: 10px;
+    border: 1px solid #475569;
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .btn-secondary:hover:not(:disabled) { background: #475569; }
+  .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  /* THEORY SECTION */
+  .theory-screen { display: none; }
+  .theory-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 12px;
+  }
+  .tab-btn {
+    background: #0f172a;
+    color: var(--muted);
+    border: 1px solid #475569;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn.active {
+    background: var(--blue);
+    color: #0f172a;
+    border-color: var(--blue);
+    font-weight: 700;
+  }
+  .theory-panel { display: none; }
+  .theory-panel.active { display: block; }
+  .theory-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+  }
+  .theory-card h3 {
+    color: var(--accent);
+    font-size: 1.08rem;
+    margin-bottom: 8px;
+  }
+  .theory-card ul {
+    margin-left: 20px;
+    line-height: 1.65;
+    color: #e2e8f0;
+    font-size: 0.95rem;
+  }
+  .theory-card li { margin-bottom: 4px; }
+  .theory-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 0.91rem;
+  }
+  .theory-table th, .theory-table td {
+    border: 1px solid #475569;
+    padding: 8px 10px;
+    text-align: left;
+  }
+  .theory-table th {
+    background: #1e293b;
+    color: var(--blue);
+  }
+  .theory-note {
+    background: rgba(245, 158, 11, 0.12);
+    border-left: 4px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-top: 10px;
+    font-size: 0.92rem;
+    color: #fef3c7;
+  }
+  .theory-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  /* MODAL FOR QUICK THEORY IN GAME */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.8);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+  }
+  .modal-box {
+    background: #1e293b;
+    border: 2px solid var(--blue);
+    border-radius: 16px;
+    max-width: 720px;
+    width: 100%;
+    max-height: 82vh;
+    overflow-y: auto;
+    padding: 22px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  }
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 8px;
+  }
+  .modal-header h3 { color: var(--blue); }
+
+  /* HUD & GAME */
+  .hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #0f172a;
+    padding: 12px 16px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    border: 1px solid #334155;
+  }
+  .hud-item { font-size: 0.94rem; font-weight: 600; }
+  .hud-item span { color: var(--accent); font-weight: 800; }
+  .timer { color: var(--blue); font-size: 1.08rem; }
+  .timer.danger { color: var(--red); animation: pulse 0.8s infinite; }
+  @keyframes pulse { 50% { opacity: 0.5; } }
+
+  .progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #0f172a;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue), var(--accent));
+    width: 0%;
+    transition: width 0.35s ease;
+  }
+  .round-tag {
+    display: inline-block;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .question-box {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 20px;
+    font-size: 1.15rem;
+    line-height: 1.5;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  .lifelines {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .hint-box {
+    background: rgba(56, 189, 248, 0.12);
+    border-left: 4px solid var(--blue);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+    font-size: 0.95rem;
+    color: #e0f2fe;
+    display: none;
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 640px) { .options-grid { grid-template-columns: 1fr; } }
+  .option-btn {
+    background: var(--card-light);
+    color: var(--text);
+    border: 2px solid #475569;
+    border-radius: 12px;
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 0.99rem;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: all 0.18s;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .option-btn:hover:not(:disabled) { border-color: var(--accent); background: #334155; }
+  .option-btn .opt-key {
+    background: #0f172a;
+    color: var(--accent);
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .option-btn.correct { background: rgba(34, 197, 94, 0.22); border-color: var(--green); color: #fff; }
+  .option-btn.wrong { background: rgba(239, 68, 68, 0.22); border-color: var(--red); color: #fff; }
+  .option-btn.hidden-opt { visibility: hidden; pointer-events: none; }
+
+  .feedback-box {
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 14px;
+    line-height: 1.5;
+    font-size: 0.97rem;
+    display: none;
+  }
+  .feedback-box.ok { background: rgba(34, 197, 94, 0.15); border: 1px solid var(--green); color: #dcfce7; }
+  .feedback-box.bad { background: rgba(239, 68, 68, 0.15); border: 1px solid var(--red); color: #fee2e2; }
+  .actions { text-align: right; }
+
+  .end-screen { text-align: center; padding: 12px 0; }
+  .score-big { font-size: 3.3rem; font-weight: 900; color: var(--accent); margin: 10px 0; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 18px 0;
+  }
+  .stat-card {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .stat-card .val { font-size: 1.5rem; font-weight: 800; color: var(--blue); }
+  .stat-card .lbl { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+  .rank-badge {
+    display: inline-block;
+    background: rgba(34, 197, 94, 0.2);
+    border: 1px solid var(--green);
+    color: #86efac;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .breakdown {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 14px 18px;
+    text-align: left;
+    margin-bottom: 18px;
+    font-size: 0.94rem;
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="badge">GAME SHOW TỰ HỌC – TUẦN 1 &amp; TUẦN 2</div>
+    <h1>ĐẤU TRƯỜNG KỸ THUẬT Ô TÔ</h1>
+    <p class="subtitle">Môn: Sửa chữa cơ cấu phân phối khí và hệ thống làm mát (Có phần Ôn tập Lý thuyết &amp; 6 vòng thi offline)</p>
+  </header>
+
+  <!-- START SCREEN -->
+  <div id="startScreen" class="start-screen">
+    <p style="color:#cbd5e1; font-size:1.03rem; margin-bottom:10px;">
+      Học sinh nên xem nhanh phần <strong>Ôn tập Lý thuyết</strong> trước khi bấm <strong>Bắt đầu thi đấu</strong>!
+    </p>
+    <div class="input-group">
+      <input type="text" id="playerName" placeholder="Họ và tên / Tên đội..." maxlength="40">
+      <input type="text" id="playerClass" placeholder="Lớp (VD: O16A)..." maxlength="15" style="width:140px;">
+      <select id="modeSelect">
+        <option value="all">Tổng hợp Tuần 1 + Tuần 2 (24 câu)</option>
+        <option value="w1">Chỉ nhiệm vụ Tuần 1 (12 câu)</option>
+        <option value="w2">Chỉ nhiệm vụ Tuần 2 (12 câu)</option>
+      </select>
+    </div>
+
+    <div class="start-actions">
+      <button class="btn-blue" onclick="openTheoryScreen()">📚 ÔN TẬP LÝ THUYẾT (TUẦN 1 &amp; 2)</button>
+      <button class="btn" onclick="startGame()">🚀 BẮT ĐẦU THI ĐẤU</button>
+    </div>
+
+    <div class="rounds-grid">
+      <div class="round-card">
+        <h3>📘 Tuần 1 – Vòng 1: Cơ cấu phân phối khí</h3>
+        <p>Xupáp treo/đặt, hư hỏng xupáp, khe hở nhiệt (1–3–4–2), tiếng gõ nắp máy.</p>
+      </div>
+      <div class="round-card">
+        <h3>📘 Tuần 1 – Vòng 2: Hệ thống làm mát</h3>
+        <p>Nguyên lý tuần hoàn, kiểm tra rò rỉ, quạt không quay, an toàn mở nắp két.</p>
+      </div>
+      <div class="round-card">
+        <h3>📘 Tuần 1 – Vòng 3: Tích hợp &amp; Checklist</h3>
+        <p>Quá nhiệt liên quan bó kẹt xupáp, dao động nhiệt độ &amp; kiểm tra trước nổ máy.</p>
+      </div>
+      <div class="round-card">
+        <h3>📗 Tuần 2 – Vòng 4: Đo kiểm &amp; Tháo lắp</h3>
+        <p>Thước lá/căn lá, siết bu-lông nắp máy, rà xupáp, lắp phớt gít đúng cách.</p>
+      </div>
+      <div class="round-card">
+        <h3>📗 Tuần 2 – Vòng 5: Bảo dưỡng &amp; Xả e</h3>
+        <p>Kiểm tra van hằng nhiệt, nắp két nước, xả bọt khí (xả e) &amp; độ căng dây đai.</p>
+      </div>
+      <div class="round-card">
+        <h3>📗 Tuần 2 – Vòng 6: Ca bệnh Gara</h3>
+        <p>Nổ ngược cổ hút, dầu màu cà phê sữa, súc rửa dầu–nước &amp; quay tay 2 vòng.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- THEORY REVIEW SCREEN -->
+  <div id="theoryScreen" class="theory-screen">
+    <div class="theory-tabs">
+      <button class="tab-btn active" onclick="switchTab(0)">1. Cơ cấu phân phối khí (T1)</button>
+      <button class="tab-btn" onclick="switchTab(1)">2. Hệ thống làm mát (T1)</button>
+      <button class="tab-btn" onclick="switchTab(2)">3. Đo kiểm &amp; Tháo lắp (T2)</button>
+      <button class="tab-btn" onclick="switchTab(3)">4. Bảo dưỡng &amp; Ca bệnh Gara (T2)</button>
+    </div>
+
+    <!-- Tab 0 -->
+    <div class="theory-panel active" id="panel-0">
+      <div class="theory-card">
+        <h3>1. Nhiệm vụ &amp; Phân loại cơ cấu phân phối khí</h3>
+        <ul>
+          <li><strong>Nhiệm vụ:</strong> Đóng mở cửa nạp và cửa xả đúng thời điểm quy định để nạp đầy khí mới (hoặc hòa khí) và thải sạch khí cháy ra ngoài.</li>
+          <li><strong>Xupáp treo (OHV/OHC):</strong> Bố trí trên <em>nắp máy</em>; buồng cháy gọn, khả năng nạp – xả tốt, hiệu suất cao (phổ biến hiện nay).</li>
+          <li><strong>Xupáp đặt (SV):</strong> Bố trí trên <em>thân máy</em>; kết cấu đơn giản nhưng buồng cháy kém gọn, hiệu suất nạp thấp hơn.</li>
+        </ul>
+      </div>
+      <div class="theory-card">
+        <h3>2. Hư hỏng thường gặp &amp; Khe hở nhiệt xupáp</h3>
+        <ul>
+          <li><strong>Hư hỏng nhóm xupáp:</strong> Cháy rỗ mặt làm việc, cong thân, mòn đuôi, rạn nứt hoặc bó kẹt trong ống dẫn hướng.</li>
+          <li><strong>Kiểm tra độ kín xupáp – đế xupáp:</strong> Dùng vạch phấn chì, đổ dầu hỏa kiểm tra thấm rỉ, hoặc dùng thiết bị hút chân không.</li>
+          <li><strong>Khe hở nhiệt quá nhỏ (= 0):</strong> Khi máy nóng xupáp giãn nở bị kênh/đội mở, đóng không kín → lọt khí nén, giảm công suất, dễ cháy rỗ xupáp.</li>
+          <li><strong>Khe hở nhiệt quá lớn:</strong> Xupáp mở muộn, đóng sớm → nạp không đầy, xả không sạch, gây tiếng gõ lạch cạch ở nắp máy.</li>
+          <li><strong>Thứ tự công tác động cơ 4 xi-lanh phổ biến:</strong> <code>1 – 3 – 4 – 2</code>.</li>
+        </ul>
+        <div class="theory-note">
+          <strong>Mẹo chẩn đoán:</strong> Có tiếng gõ lạch cạch ở nắp máy tăng theo vòng tua → kiểm tra khe hở nhiệt, độ mòn trục cam/cò mổ/con đội và bộ truyền động cam.
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 1 -->
+    <div class="theory-panel" id="panel-1">
+      <div class="theory-card">
+        <h3>1. Vai trò các cụm chi tiết trong hệ thống làm mát cưỡng bức bằng nước</h3>
+        <ul>
+          <li><strong>Bơm nước:</strong> Tạo áp suất cưỡng bức đẩy nước làm mát tuần hoàn liên tục.</li>
+          <li><strong>Áo nước:</strong> Bao quanh xi-lanh và nắp máy để hấp thụ nhiệt lượng thừa.</li>
+          <li><strong>Két nước:</strong> Tản nhiệt từ nước làm mát nóng ra không khí bên ngoài nhờ các lá tản nhiệt và quạt gió.</li>
+          <li><strong>Van hằng nhiệt:</strong> Điều tiết đường đi của nước (tuần hoàn ngắn khi máy nguội, tuần hoàn dài qua két khi máy nóng đúng ngưỡng).</li>
+        </ul>
+      </div>
+      <div class="theory-card">
+        <h3>2. Chẩn đoán sự cố &amp; Quy tắc an toàn</h3>
+        <ul>
+          <li><strong>Kiểm tra rò rỉ:</strong> Quan sát cặn màu/vệt ẩm (nắp két, ống dẫn, phớt bơm, gioăng quy lát), kiểm tra váng dầu/màu dầu và thử áp suất bằng bơm tay.</li>
+          <li><strong>Động cơ nóng nhanh nhưng quạt két không quay:</strong> Kiểm tra cầu chì, rơ-le, cảm biến/công tắc nhiệt, mô-tơ quạt và giắc nối mạch điện.</li>
+          <li><strong>Nhiệt độ dao động thất thường:</strong> Thường do van hằng nhiệt kẹt/đóng mở chập chờn hoặc còn bọt khí (e) trong hệ thống.</li>
+          <li><strong>An toàn mở nắp két nước khi máy nóng:</strong> Phải chờ máy nguội, phủ khăn dày lên nắp và vặn xả áp suất dư từ từ từng nấc để tránh bỏng hơi nước sôi.</li>
+          <li><strong>Liên kết với cơ cấu phân phối khí:</strong> Quá nhiệt kéo dài gây giãn nở nhiệt không đều → bó kẹt xupáp, cong vênh nắp máy, thổi gioăng quy lát.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tab 2 -->
+    <div class="theory-panel" id="panel-2">
+      <div class="theory-card">
+        <h3>1. Dụng cụ đo kiểm tiêu chuẩn</h3>
+        <table class="theory-table">
+          <thead>
+            <tr>
+              <th>Hạng mục kiểm tra</th>
+              <th>Dụng cụ đo sử dụng</th>
+              <th>Lưu ý thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Độ cong vênh bề mặt nắp máy</td>
+              <td>Thước lá thẳng chính xác + căn lá</td>
+              <td>Đo theo phương dọc, ngang và 2 đường chéo</td>
+            </tr>
+            <tr>
+              <td>Độ đảo (độ cong) trục cam</td>
+              <td>Đồng hồ so + khối chữ V</td>
+              <td>Đặt cổ giữa trục cam, quay 1 vòng đọc kim</td>
+            </tr>
+            <tr>
+              <td>Chiều cao vấu cam</td>
+              <td>Thước panme đo ngoài</td>
+              <td>Đo tại đỉnh vấu cam và so với giới hạn mòn</td>
+            </tr>
+            <tr>
+              <td>Khe hở thân xupáp – ống dẫn hướng</td>
+              <td>Đồng hồ so / panme + đồng hồ đo lỗ</td>
+              <td>Đo tại 2 vị trí vuông góc dọc thân xupáp</td>
+            </tr>
+            <tr>
+              <td>Chiều dài tự do &amp; độ vuông góc lò xo</td>
+              <td>Thước cặp + thước vuông</td>
+              <td>Đặt lò xo trên mặt phẳng chuẩn kiểm tra nghiêng</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="theory-card">
+        <h3>2. Quy trình rà xupáp, lắp phớt gít &amp; siết bu-lông nắp máy</h3>
+        <ul>
+          <li><strong>Rà xupáp:</strong> Vệ sinh sạch → bôi mỡ rà thô rồi rà tinh → xoay đi xoay lại kết hợp nhấc nhẹ → <strong>bắt buộc rửa sạch hoàn toàn bột/mỡ rà</strong> → kiểm tra độ kín.</li>
+          <li><strong>Lắp phớt gít (phớt chắn dầu thân xupáp):</strong> Bôi dầu sạch lên mép phớt và dùng chụp nhựa/băng keo mỏng che cạnh sắc rãnh móng ngựa để tránh cứa rách cao su.</li>
+          <li><strong>Thứ tự tháo/lắp nắp máy 4 xi-lanh:</strong> Khi <em>tháo</em> nới lỏng từ ngoài vào trong. Khi <em>lắp</em> siết <strong>từ trong (tâm) ra ngoài</strong> theo 2–3 lần tăng lực dần để không cong vênh nắp máy.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Tab 3 -->
+    <div class="theory-panel" id="panel-3">
+      <div class="theory-card">
+        <h3>1. Bảo dưỡng hệ thống làm mát &amp; Dây đai bơm nước</h3>
+        <ul>
+          <li><strong>Kiểm tra van hằng nhiệt (ngoài xe):</strong> Đun nước nóng có nhiệt kế → van phải đóng kín khi nguội, mở đúng ngưỡng nhiệt (thường khoảng 80–85°C tùy xe) và đủ hành trình.</li>
+          <li><strong>Kiểm tra nắp két nước:</strong> Dùng <em>bộ bơm tạo áp suất cầm tay</em> để kiểm tra van áp suất (mở xả đúng áp) và van chân không.</li>
+          <li><strong>Xả khí (xả e):</strong> Bắt buộc sau khi thay nước mới. Nếu còn túi khí, bơm nước giảm hiệu quả tuần hoàn và gây quá nhiệt cục bộ dù quạt vẫn quay.</li>
+          <li><strong>Dây đai bơm nước:</strong> Quá chùng → trượt đai, làm mát kém, kêu rít. Quá căng → tăng tải hướng kính, nhanh hỏng ổ bi (bạc đạn) bơm nước và dễ đứt đai.</li>
+        </ul>
+      </div>
+      <div class="theory-card">
+        <h3>2. Chẩn đoán nhanh 02 Ca bệnh Gara &amp; Kiểm tra trước nổ máy</h3>
+        <ul>
+          <li><strong>Ca bệnh A (Nổ rung giật, yếu, nổ ngược cổ hút sau khi thay đai cam):</strong> Do đặt <em>sai dấu phối khí</em> (lệch răng dây đai cam) khiến khí cháy lọt ngược lên đường nạp.</li>
+          <li><strong>Ca bệnh B (Hao nước, gầm khô, dầu màu cà phê sữa, két có váng dầu):</strong> Nước lọt vào đường dầu do <em>thổi gioăng nắp máy</em> (hoặc nứt/cong vênh mặt máy, thủng két sinh hàn dầu).</li>
+          <li><strong>Xử lý Ca bệnh B:</strong> Thay gioăng, kiểm tra độ phẳng nắp máy, <strong>bắt buộc súc rửa đường dầu/nước và thay mới dầu máy, lọc dầu, nước làm mát</strong>.</li>
+          <li><strong>Bước an toàn cuối cùng trước khi đề nổ:</strong> <strong>Quay trục khuỷu bằng tay 2 vòng (720°)</strong> để xác nhận dấu cam trùng khớp và pít-tông không va chạm xupáp.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="theory-footer">
+      <button class="btn-secondary" onclick="backToStart()">⬅ Quay lại màn hình chính</button>
+      <button class="btn" onclick="startGame()">🚀 Đã ôn xong – Bắt đầu thi đấu!</button>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="gameScreen" style="display:none;">
+    <div class="hud">
+      <div class="hud-item">Thí sinh: <span id="hudName">-</span></div>
+      <div class="hud-item">Câu: <span id="hudQ">1/24</span></div>
+      <div class="hud-item">Điểm: <span id="hudScore">0</span></div>
+      <div class="hud-item">Chuỗi đúng: <span id="hudStreak">0</span> 🔥</div>
+      <div class="hud-item timer" id="hudTimer">⏱ 30s</div>
+    </div>
+
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="round-tag" id="roundTag"></div>
+    <div class="question-box" id="questionText"></div>
+
+    <div class="lifelines">
+      <button class="btn-secondary" id="btn5050" onclick="use5050()">🎯 50/50 (Bỏ 2 đáp án sai)</button>
+      <button class="btn-secondary" id="btnHint" onclick="useHint()">💡 Gợi ý Thợ cả</button>
+      <button class="btn-secondary" style="border-color:var(--blue); color:#e0f2fe;" onclick="openQuickTheory()">📖 Xem lại lý thuyết</button>
+    </div>
+
+    <div class="hint-box" id="hintBox"></div>
+    <div class="options-grid" id="optionsGrid"></div>
+    <div class="feedback-box" id="feedbackBox"></div>
+
+    <div class="actions">
+      <button class="btn" id="nextBtn" style="display:none;" onclick="nextQuestion()">Câu tiếp theo ➡</button>
+    </div>
+  </div>
+
+  <!-- END SCREEN -->
+  <div id="endScreen" class="end-screen" style="display:none;">
+    <h2>🏁 HOÀN THÀNH ĐẤU TRƯỜNG!</h2>
+    <p id="endPlayerInfo" style="color:#cbd5e1; margin-top:6px;"></p>
+    <div class="score-big" id="finalScore">0</div>
+    <div class="rank-badge" id="rankBadge">Danh hiệu</div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="val" id="statCorrect">0/24</div>
+        <div class="lbl">Số câu đúng</div>
+      </div>
+      <div class="stat-card">
+        <div class="val" id="statAccuracy">0%</div>
+        <div class="lbl">Tỉ lệ chính xác</div>
+      </div>
+      <div class="stat-card">
+        <div class="val" id="statMaxStreak">0</div>
+        <div class="lbl">Chuỗi đúng dài nhất</div>
+      </div>
+    </div>
+
+    <div class="breakdown" id="breakdownBox"></div>
+
+    <div class="start-actions">
+      <button class="btn-blue" onclick="openTheoryScreen()">📚 Xem lại Lý thuyết</button>
+      <button class="btn" onclick="location.reload()">🔄 Chơi lại / Lượt thi mới</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK THEORY MODAL -->
+<div class="modal-overlay" id="quickModal" onclick="if(event.target===this) closeQuickTheory()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>📖 Tóm tắt lý thuyết liên quan</h3>
+      <button class="btn-secondary" onclick="closeQuickTheory()">Đóng ✖</button>
+    </div>
+    <div id="quickModalBody" style="line-height:1.6; font-size:0.96rem; color:#e2e8f0;"></div>
+  </div>
+</div>
+
+<script>
+const allQuestions = [
+  // ================= TUẦN 1: TIẾT 1 =================
+  {
+    week: "w1",
+    round: "TUẦN 1 – VÒNG 1: CƠ CẤU PHÂN PHỐI KHÍ",
+    q: "Điểm khác biệt đặc trưng dễ nhận biết nhất giữa cơ cấu xupáp treo (OHV/OHC) và xupáp đặt (SV) là gì?",
+    options: [
+      "Xupáp treo bố trí trên nắp máy, xupáp đặt bố trí trên thân máy",
+      "Xupáp treo không cần lò xo, xupáp đặt có hai lò xo",
+      "Xupáp treo chỉ dùng cho động cơ diesel, xupáp đặt chỉ dùng cho xe máy",
+      "Xupáp treo không có trục cam"
+    ],
+    answer: 0,
+    hint: "Hãy nhìn vị trí lắp đặt xupáp so với nắp quy-lát và thân động cơ.",
+    explain: "Xupáp treo đặt trên nắp máy giúp buồng cháy gọn và nạp/xả tốt hơn; xupáp đặt nằm trên thân máy.",
+    theory: "<strong>Phân loại cơ cấu phân phối khí:</strong><br>• <em>Xupáp treo (OHV/OHC):</em> Xupáp đặt trên nắp máy, buồng cháy gọn, hiệu suất nạp/xả cao.<br>• <em>Xupáp đặt (SV):</em> Xupáp đặt trên thân máy, kết cấu đơn giản nhưng hiệu suất thấp hơn."
+  },
+  {
+    week: "w1",
+    round: "TUẦN 1 – VÒNG 1: CƠ CẤU PHÂN PHỐI KHÍ",
+    q: "Dạng hư hỏng nào sau đây KHÔNG thuộc nhóm hư hỏng điển hình ở xupáp?",
+    options: [
+      "Cháy rỗ mặt làm việc và cong thân xupáp",
+      "Mòn đuôi hoặc rạn nứt xupáp",
+      "Bó kẹt hoặc cong vênh do nhiệt",
+      "Trượt răng xích tải ở bánh xe chủ động"
+    ],
+    answer: 3,
+    hint: "Xupáp nằm ở đầu máy, không liên quan đến truyền động bánh xe.",
+    explain: "Nhóm xupáp thường gặp cháy rỗ mặt làm việc, cong thân, mòn đuôi và rạn nứt; kiểm tra độ kín bằng vạch phấn, dầu hỏa hoặc chân không.",
+    theory: "<strong>Hư hỏng thường gặp ở xupáp:</strong> Cháy rỗ mặt làm việc, cong thân, mòn đuôi, rạn nứt, bó kẹt do nhiệt. Phương pháp kiểm tra độ kín: vạch phấn chì, đổ dầu hỏa hoặc thử chân không."
+  },
+  {
+    week: "w1",
+    round: "TUẦN 1 – VÒNG 1: CƠ CẤU PHÂN PHỐI KHÍ",
+    q: "Vì sao khe hở nhiệt xupáp quá nhỏ (hoặc bằng 0) làm giảm công suất động cơ?",
+    options: [
+      "Xupáp đóng không kín khi nóng, lọt khí nén và dễ cháy rỗ xupáp",
+      "Làm nhiên liệu không thể phun vào xi-lanh",
+      "Làm bơm dầu ngừng hoạt động",
+      "Làm trục khuỷu quay ngược chiều"
+    ],
+    answer: 0,
+    hint: "Khi giãn nở nhiệt, xupáp cần khoảng trống để đóng kín hoàn toàn.",
+    explain: "Khe hở quá nhỏ khiến xupáp bị kênh/đội mở khi nóng (mất áp suất nén); khe hở quá lớn gây gõ ồn và giảm thời gian mở xupáp.",
+    theory: "<strong>Ảnh hưởng khe hở nhiệt:</strong><br>• <em>Quá nhỏ / bằng 0:</em> Khi nóng xupáp giãn nở không đóng kín → lọt khí nén, giảm công suất, cháy rỗ.<br>• <em>Quá lớn:</em> Gõ ồn nắp máy, mở muộn đóng sớm."
+  },
+  {
+    week: "w1",
+    round: "TUẦN 1 – VÒNG 1: CƠ CẤU PHÂN PHỐI KHÍ",
+    q: "Khi động cơ có tiếng gõ lạch cạch ở vùng nắp máy tăng dần theo tốc độ vòng quay, hướng xử lý đúng là gì?",
+    options: [
+      "Kiểm tra khe hở nhiệt, độ mòn trục cam/cò mổ/con đội và bộ truyền động cam",
+      "Bơm thêm áp suất lốp trước",
+      "Thay bóng đèn pha",
+      "Xả hết dầu phanh"
+    ],
+    answer: 0,
+    hint: "Cần khoanh vùng 3 nhóm: trục cam, con đội/cò mổ, bộ truyền động.",
+    explain: "Tiếng gõ theo vòng tua ở nắp máy thường liên quan đến khe hở nhiệt sai lệch, mòn vấu cam/con đội hoặc chùng/mòn bộ truyền động.",
+    theory: "<strong>Tiếng gõ vùng nắp máy:</strong> Khoanh vùng 3 nhóm nguyên nhân chính: (1) Trục cam (mòn vấu cam), (2) Con đội/cò mổ (lỏng khe hở nhiệt), (3) Bộ truyền động cam (dây đai/xích chùng)."
+  },
+
+  // ================= TUẦN 1: TIẾT 2 =================
+  {
+    week: "w1",
+    round: "TUẦN 1 – VÒNG 2: HỆ THỐNG LÀM MÁT",
+    q: "Trong hệ thống làm mát cưỡng bức bằng nước, bộ phận nào giữ vai trò điều tiết đường đi của nước (tuần hoàn ngắn/dài) theo nhiệt độ?",
+    options: [
+      "Van hằng nhiệt",
+      "Nắp bình xăng",
+      "Lọc gió động cơ",
+      "Bầu trợ lực phanh"
+    ],
+    answer: 0,
+    hint: "Chi tiết này mở ra khi nhiệt độ đạt ngưỡng để đưa nước qua két làm mát.",
+    explain: "Bơm nước tạo tuần hoàn, áo nước hấp thụ nhiệt, két nước tản nhiệt ra không khí, còn van hằng nhiệt điều tiết nhiệt độ làm việc.",
+    theory: "<strong>4 cụm chi tiết chính:</strong> Bơm nước (tạo tuần hoàn), áo nước (hấp thụ nhiệt), két nước (tản nhiệt ra không khí) và <em>van hằng nhiệt</em> (điều tiết tuần hoàn ngắn/dài theo nhiệt độ)."
+  },
+  {
+    week: "w1",
+    round: "TUẦN 1 – VÒNG 2: HỆ THỐNG LÀM MÁT",
+    q: "Để kiểm tra rò rỉ hệ thống làm mát (nắp két, đường ống, phớt bơm, gioăng quy lát), quy trình chuẩn thường kết hợp:",
+    options: [
+      "Quan sát vết cặn/vệt nước khô, kiểm tra dầu/nước và thử áp suất hệ thống",
+      "Đốt lửa quanh đường ống để tìm chỗ xì",
+      "Tháo rời toàn bộ két nước khi chưa kiểm tra gì",
+      "Chỉ nhìn đồng hồ công-tơ-mét"
+    ],
+    answer: 0,
+    hint: "Dấu hiệu rò rỉ thường để lại cặn màu hoặc giảm áp suất khi bơm thử.",
+    explain: "Cần kết hợp kiểm tra trực quan (cặn trắng/xanh, vệt ẩm, váng dầu) với thiết bị bơm tạo áp suất để xác định chính xác vị trí rò rỉ.",
+    theory: "<strong>Kiểm tra rò rỉ hệ thống làm mát:</strong> Kiểm tra trực quan các vết ẩm/cặn màu tại ống dẫn, nắp két, phớt bơm nước; kiểm tra dầu–nước; dùng bơm tạo áp suất thử kín toàn hệ thống."
+  },
+  {
+    week: "w1",
+    round: "TUẦN 1 – VÒNG 2: HỆ THỐNG LÀM MÁT",
+    q: "Động cơ nóng lên rất nhanh nhưng quạt két nước không quay. Cần ưu tiên kiểm tra nhóm nào?",
+    options: [
+      "Cầu chì, rơ-le, cảm biến nhiệt độ, mô-tơ quạt và giắc nối",
+      "Áp suất dầu hộp số tự động",
+      "Độ chụm bánh lái",
+      "Má phanh đĩa"
+    ],
+    answer: 0,
+    hint: "Nhiệt đã tăng nhưng quạt không kích hoạt.",
+    explain: "Quạt không quay khi máy nóng thường do đứt cầu chì/hỏng rơ-le, cảm biến/công tắc nhiệt lỗi, kẹt mô-tơ quạt hoặc lỏng mạch điện.",
+    theory: "<strong>Quạt két nước không quay khi máy nóng:</strong> Kiểm tra theo thứ tự mạch điện từ dễ đến khó: cầu chì → rơ-le quạt → giắc nối/cảm biến nhiệt độ → mô-tơ quạt."
+  },
+  {
+    week: "w1",
+    round: "TUẦN 1 – VÒNG 2: HỆ THỐNG LÀM MÁT",
+    q: "Quy tắc an toàn bắt buộc khi mở nắp két nước lúc động cơ còn nóng là gì?",
+    options: [
+      "Chờ máy nguội, phủ khăn dày lên nắp và xả từ từ áp suất dư từng nấc",
+      "Vặn mở thật nhanh một lần cho thoát hơi hết",
+      "Đứng sát mặt ngay trên nắp két khi vặn",
+      "Xịt nước lạnh trực tiếp vào nắp két đang nóng"
+    ],
+    answer: 0,
+    hint: "Áp suất và hơi nước sôi có thể phun trào gây bỏng nặng.",
+    explain: "Tuyệt đối tránh mở đột ngột khi còn áp suất cao; cần chờ nguội hoặc xả áp an toàn theo hướng dẫn của nhà sản xuất.",
+    theory: "<strong>An toàn với két nước nóng:</strong> Không mở đột ngột khi máy còn nóng vì hơi nước và nước sôi có áp suất cao sẽ phụt ra gây bỏng nặng. Chờ nguội, phủ khăn dày và xả áp từ từ."
+  },
+
+  // ================= TUẦN 1: TIẾT 3 =================
+  {
+    week: "w1",
+    round: "TUẦN 1 – VÒNG 3: TÍCH HỢP & CHECKLIST",
+    q: "Mối liên hệ kỹ thuật giữa quá nhiệt kéo dài và hư hỏng cơ cấu phân phối khí là gì?",
+    options: [
+      "Giãn nở nhiệt không đều gây bó kẹt xupáp, cong vênh nắp máy và mất độ kín",
+      "Làm giảm ma sát giữa thân xupáp và ống dẫn hướng",
+      "Tự động căn chỉnh lại khe hở nhiệt",
+      "Không ảnh hưởng đến nắp quy-lát"
+    ],
+    answer: 0,
+    hint: "Nhiệt độ vượt ngưỡng làm biến dạng kim loại và suy giảm màng dầu bôi trơn.",
+    explain: "Quá nhiệt làm nắp máy/gioăng biến dạng, thân xupáp giãn nở bó kẹt trong ống dẫn hướng, dẫn đến giảm nén hoặc va chạm.",
+    theory: "<strong>Liên kết hệ thống:</strong> Hệ thống làm mát kém → động cơ quá nhiệt → giãn nở kim loại không đều → cong vênh nắp máy, thổi gioăng quy lát, bó kẹt xupáp trong ống dẫn hướng."
+  },
+  {
+    week: "w1",
+    round: "TUẦN 1 – VÒNG 3: TÍCH HỢP & CHECKLIST",
+    q: "Trước khi khởi động động cơ chạy thử sau sửa chữa nắp máy và hệ thống làm mát, mục nào nằm trong checklist bắt buộc?",
+    options: [
+      "Đủ nước làm mát & dầu bôi trơn, đúng dấu cam, siết đủ lực, không rò rỉ",
+      "Tháo dây đai quạt để giảm tải",
+      "Để trống nắp két nước để tiện quan sát",
+      "Ngắt toàn bộ cảm biến"
+    ],
+    answer: 0,
+    hint: "Kiểm tra đủ chất lỏng, liên kết cơ khí và dấu phối khí.",
+    explain: "Checklist trước nổ máy gồm: mực nước/dầu, dấu phối khí, lực siết bu-lông, giắc điện/ống dẫn, an toàn dụng cụ và quay tay kiểm tra.",
+    theory: "<strong>Checklist trước khi nổ máy:</strong> Đủ dầu bôi trơn &amp; nước làm mát, đúng dấu phối khí, siết đủ lực bu-lông, đấu nối chắc giắc điện/ống dẫn, kiểm tra không sót dụng cụ."
+  },
+  {
+    week: "w1",
+    round: "TUẦN 1 – VÒNG 3: TÍCH HỢP & CHECKLIST",
+    q: "Khi thay gioăng nắp máy đồng thời căn chỉnh lại dây đai/xích cam, bước nào phải thực hiện trước khi nổ máy?",
+    options: [
+      "Đặt đúng dấu chuẩn ở trục khuỷu và trục cam, căng đai đúng rồi quay tay kiểm tra",
+      "Nổ máy trước rồi mới lắp vỏ che dây cam",
+      "Bỏ qua dấu trục khuỷu nếu đã có dấu cam",
+      "Siết nắp máy sau khi chạy thử"
+    ],
+    answer: 0,
+    hint: "Sai lệch 1–2 răng cam có thể làm đội xupáp.",
+    explain: "Cần đưa động cơ về điểm chết trên kỳ nén xi-lanh 1, căn đúng dấu phối khí, căng đai đúng lực và quay tay kiểm tra trước khi khởi động.",
+    theory: "<strong>Quy trình dấu phối khí:</strong> Đưa máy về ĐCT kỳ nén xi-lanh 1 → trùng dấu trục khuỷu &amp; trục cam → căng đai đúng quy định → quay tay 2 vòng kiểm tra lại dấu trước khi đề máy."
+  },
+  {
+    week: "w1",
+    round: "TUẦN 1 – VÒNG 3: TÍCH HỢP & CHECKLIST",
+    q: "Nhiệt độ nước làm mát dao động thất thường (lúc quá nóng, lúc quá nguội) thường gợi ý tình trạng nào?",
+    options: [
+      "Van hằng nhiệt kẹt/đóng mở chập chờn hoặc còn bọt khí trong hệ thống",
+      "Bình ắc quy hết nước cất",
+      "Đèn báo phanh tay bị kẹt",
+      "Áp suất lốp sau quá cao"
+    ],
+    answer: 0,
+    hint: "Liên quan đến điều tiết dòng chảy hoặc túi khí tuần hoàn.",
+    explain: "Van hằng nhiệt hoạt động chập chờn hoặc túi khí trong hệ thống làm mát khiến nhiệt độ dao động không ổn định.",
+    theory: "<strong>Nhiệt độ dao động thất thường:</strong> Nguyên nhân phổ biến là van hằng nhiệt kẹt/đóng mở không đúng ngưỡng hoặc hệ thống còn bọt khí (chưa xả e hết)."
+  },
+
+  // ================= TUẦN 2: TIẾT 1 =================
+  {
+    week: "w2",
+    round: "TUẦN 2 – VÒNG 4: ĐO KIỂM & THÁO LẮP",
+    q: "Để kiểm tra độ cong vênh bề mặt lắp ghép của nắp máy, dụng cụ phù hợp nhất là:",
+    options: [
+      "Thước lá thẳng chính xác kết hợp căn lá",
+      "Đồng hồ vạn năng",
+      "Cờ lê lực",
+      "Thước dây vải"
+    ],
+    answer: 0,
+    hint: "Áp cạnh thẳng theo nhiều phương và đo khe hở bằng lá căn.",
+    explain: "Thước thẳng chuẩn và căn lá giúp đo khe hở cong vênh theo phương dọc, ngang và đường chéo của nắp máy.",
+    theory: "<strong>Đo kiểm nắp máy &amp; trục cam:</strong> Cong vênh nắp máy dùng thước thẳng + căn lá. Độ đảo trục cam dùng đồng hồ so + khối chữ V. Chiều cao vấu cam dùng panme đo ngoài."
+  },
+  {
+    week: "w2",
+    round: "TUẦN 2 – VÒNG 4: ĐO KIỂM & THÁO LẮP",
+    q: "Thứ tự siết bu-lông nắp máy động cơ 4 xi-lanh thẳng hàng đúng kỹ thuật là:",
+    options: [
+      "Từ trong ra ngoài theo nhiều giai đoạn tăng dần lực",
+      "Từ ngoài vào trong, siết đủ lực ngay lần 1",
+      "Chỉ siết 2 bu-lông ở hai đầu thật chặt",
+      "Siết ngẫu nhiên theo chiều kim đồng hồ"
+    ],
+    answer: 0,
+    hint: "Tháo thì nới từ ngoài vào trong; lắp thì siết từ tâm ra hai đầu.",
+    explain: "Siết từ trong ra ngoài theo nhiều lần giúp phân bố đều lực ép, tránh làm cong vênh nắp máy và hỏng gioăng.",
+    theory: "<strong>Thứ tự tháo/lắp bu-lông nắp máy:</strong><br>• <em>Tháo:</em> Nới lỏng từ ngoài vào trong.<br>• <em>Lắp:</em> Siết từ trong (giữa) ra ngoài theo 2–3 lần tăng lực dần."
+  },
+  {
+    week: "w2",
+    round: "TUẦN 2 – VÒNG 4: ĐO KIỂM & THÁO LẮP",
+    q: "Sau khi rà xupáp xong, thao tác nào BẮT BUỘC trước khi lắp ráp hoàn chỉnh?",
+    options: [
+      "Rửa sạch hoàn toàn bột/mỡ rà và kiểm tra độ kín khít",
+      "Giữ lại lớp mỡ rà tinh để bôi trơn lâu dài",
+      "Gõ búa vào đuôi xupáp cho lún sâu",
+      "Cắt bớt vòng lò xo"
+    ],
+    answer: 0,
+    hint: "Hạt mài còn sót lại sẽ gây mài mòn nhanh khi làm việc.",
+    explain: "Phải vệ sinh sạch hạt mài trên xupáp, đế xupáp và đường nạp/xả trước khi thử kín và lắp lại.",
+    theory: "<strong>Quy trình rà xupáp:</strong> Rà thô → rà tinh → <em>rửa sạch tuyệt đối mọi hạt mỡ/cát rà</em> → thử kín (vạch phấn / dầu hỏa) trước khi lắp ráp."
+  },
+  {
+    week: "w2",
+    round: "TUẦN 2 – VÒNG 4: ĐO KIỂM & THÁO LẮP",
+    q: "Khi lắp phớt gít (phớt chắn dầu thân xupáp) mới, cách nào giúp tránh rách mép phớt?",
+    options: [
+      "Bôi dầu sạch và dùng ống chụp/băng mỏng che rãnh móng ngựa khi lắp",
+      "Dùng kìm nhọn kéo mép cao su",
+      "Đóng khô không bôi trơn",
+      "Tháo bỏ lò xo giữ mép phớt"
+    ],
+    answer: 0,
+    hint: "Rãnh móng ngựa ở đuôi xupáp có cạnh sắc.",
+    explain: "Che rãnh móng ngựa và bôi dầu sạch giúp mép phớt trượt êm, không bị cắt rách khi đưa vào ống dẫn hướng.",
+    theory: "<strong>Lưu ý khi thay phớt gít:</strong> Luôn bôi dầu động cơ sạch lên mép phớt và bọc ống chụp/băng mỏng che cạnh sắc rãnh móng ngựa trước khi ấn phớt vào vị trí."
+  },
+
+  // ================= TUẦN 2: TIẾT 2 =================
+  {
+    week: "w2",
+    round: "TUẦN 2 – VÒNG 5: BẢO DƯỠNG & XẢ E",
+    q: "Khi kiểm tra van hằng nhiệt bằng nồi nước nóng và nhiệt kế, tiêu chí đạt là:",
+    options: [
+      "Đóng kín khi nguội, bắt đầu mở và mở đủ hành trình đúng ngưỡng nhiệt",
+      "Luôn mở sẵn ở nhiệt độ phòng",
+      "Không bao giờ mở dù nước sôi",
+      "Chỉ cần nhìn vỏ ngoài"
+    ],
+    answer: 0,
+    hint: "Đối chiếu nhiệt độ bắt đầu mở, độ mở lớn nhất và độ kín khi nguội.",
+    explain: "Van hằng nhiệt đạt yêu cầu khi đóng kín lúc nguội và mở đúng dải nhiệt độ theo thông số kỹ thuật.",
+    theory: "<strong>Kiểm tra van hằng nhiệt:</strong> Đóng kín khi nguội; bắt đầu mở đúng ngưỡng quy định (khoảng 80–85°C tùy xe) và đủ hành trình nâng khi nước nóng hơn."
+  },
+  {
+    week: "w2",
+    round: "TUẦN 2 – VÒNG 5: BẢO DƯỠNG & XẢ E",
+    q: "Dụng cụ dùng để kiểm tra van áp suất trên nắp két nước là:",
+    options: [
+      "Bộ bơm tạo áp suất cầm tay (kiểm tra két nước)",
+      "Thước panme",
+      "Đồng hồ đo góc",
+      "Đèn kiểm tra mạch"
+    ],
+    answer: 0,
+    hint: "Thiết bị tạo áp suất gắn vào cổ két nước/nắp két.",
+    explain: "Bộ bơm tạo áp suất cầm tay kiểm tra ngưỡng xả của van áp suất, van chân không và độ kín của nắp két.",
+    theory: "<strong>Kiểm tra nắp két nước:</strong> Gắn vào bộ bơm tạo áp suất cầm tay để kiểm tra áp suất mở của van áp suất, hoạt động của van chân không và độ kín gioăng."
+  },
+  {
+    week: "w2",
+    round: "TUẦN 2 – VÒNG 5: BẢO DƯỠNG & XẢ E",
+    q: "Vì sao không xả e kỹ sau khi thay nước làm mát vẫn có thể gây sôi nước?",
+    options: [
+      "Túi khí cản trở tuần hoàn nước và gây quá nhiệt cục bộ",
+      "Không khí làm nước đóng băng ngay lập tức",
+      "Bọt khí làm hỏng bugi đánh lửa",
+      "Bọt khí làm dây đai đứt"
+    ],
+    answer: 0,
+    hint: "Bơm nước ly tâm giảm hiệu quả nếu kẹt khí.",
+    explain: "Túi khí trong áo nước/két làm giảm lưu lượng trao đổi nhiệt, dẫn đến sôi nước cục bộ.",
+    theory: "<strong>Tại sao phải xả e (xả bọt khí)?</strong> Túi khí kẹt trong bơm hoặc áo nước cản trở tuần hoàn, làm giảm trao đổi nhiệt và gây sôi nước cục bộ."
+  },
+  {
+    week: "w2",
+    round: "TUẦN 2 – VÒNG 5: BẢO DƯỠNG & XẢ E",
+    q: "Nếu dây đai dẫn động bơm nước căng QUÁ CĂNG, hậu quả thường gặp là:",
+    options: [
+      "Tăng tải hướng kính, nhanh hỏng ổ bi bơm nước và dễ đứt đai",
+      "Giúp làm mát nhanh hơn mà không hại gì",
+      "Làm bơm nước quay ngược",
+      "Giảm tiêu hao nhiên liệu rõ rệt"
+    ],
+    answer: 0,
+    hint: "Quá chùng thì trượt đai; quá căng thì hại bạc đạn.",
+    explain: "Dây đai quá căng làm mòn nhanh ổ bi bơm nước/máy phát và tăng nguy cơ đứt đai.",
+    theory: "<strong>Độ căng dây đai bơm nước:</strong><br>• <em>Quá chùng:</em> Trượt đai, kêu rít, bơm quay yếu → máy nóng.<br>• <em>Quá căng:</em> Tăng tải hướng kính → nhanh hỏng ổ bi (bạc đạn) bơm nước và dễ đứt đai."
+  },
+
+  // ================= TUẦN 2: TIẾT 3 =================
+  {
+    week: "w2",
+    round: "TUẦN 2 – VÒNG 6: CA BỆNH GARA",
+    q: "Tình huống A: Xe vừa đại tu nắp máy & thay dây đai cam, nổ rung giật, máy yếu và nổ ngược cổ hút. Nguyên nhân chính là:",
+    options: [
+      "Sai dấu phối khí (lệch răng dây đai cam)",
+      "Thiếu nước rửa kính",
+      "Lốp non hơi",
+      "Hỏng còi xe"
+    ],
+    answer: 0,
+    hint: "Thời điểm đóng/mở xupáp nạp bị sai lệch.",
+    explain: "Lệch dấu cam khiến khí cháy lọt ngược về đường nạp gây nổ ngược, rung giật và giảm công suất.",
+    theory: "<strong>Ca bệnh A (Lệch dấu cam):</strong> Động cơ vừa tháo lắp đầu máy, xuất hiện rung giật, yếu máy, nổ ngược cổ hút → đặt lại dấu phối khí chuẩn ở trục khuỷu và trục cam."
+  },
+  {
+    week: "w2",
+    round: "TUẦN 2 – VÒNG 6: CA BỆNH GARA",
+    q: "Tình huống B: Hao nước nhưng gầm khô, que thăm dầu có màu cà phê sữa, két nước có váng dầu. Chẩn đoán đúng là:",
+    options: [
+      "Nước làm mát lọt vào đường dầu (thổi gioăng nắp máy / nứt - cong vênh)",
+      "Thủng két nước phía trước",
+      "Chùng dây đai quạt",
+      "Hỏng công tắc đèn"
+    ],
+    answer: 0,
+    hint: "Nhũ tương dầu–nước tạo màu cà phê sữa.",
+    explain: "Dầu và nước hòa lẫn thường do hỏng gioăng nắp máy, cong vênh/nứt bề mặt lắp ghép hoặc bộ làm mát dầu.",
+    theory: "<strong>Ca bệnh B (Nước lẫn dầu):</strong> Dầu màu cà phê sữa + két có váng dầu → nước lọt vào đường dầu (thổi gioăng quy lát, nứt/cong vênh nắp máy hoặc hỏng két sinh hàn dầu)."
+  },
+  {
+    week: "w2",
+    round: "TUẦN 2 – VÒNG 6: CA BỆNH GARA",
+    q: "Với Tình huống B sau khi thay gioăng nắp máy, hạng mục nào BẮT BUỘC trong phiếu sửa chữa?",
+    options: [
+      "Súc rửa đường dầu/nước, thay mới dầu máy, lọc dầu và nước làm mát",
+      "Chỉ châm thêm 0,5 lít nước lã",
+      "Giữ nguyên dầu cũ vì còn nhiều",
+      "Tháo bỏ van hằng nhiệt"
+    ],
+    answer: 0,
+    hint: "Dầu lẫn nước mất khả năng bôi trơn.",
+    explain: "Phải loại bỏ cặn nhũ tương để tránh bó kẹt trục khuỷu, lột biên và ăn mòn hệ thống làm mát.",
+    theory: "<strong>Yêu cầu sau khi xử lý nước lẫn dầu:</strong> Bắt buộc súc rửa sạch cả đường dầu và đường nước, thay mới dầu động cơ, lọc dầu và nước làm mát."
+  },
+  {
+    week: "w2",
+    round: "TUẦN 2 – VÒNG 6: CA BỆNH GARA",
+    q: "Thao tác quay trục khuỷu bằng tay 2 vòng (720°) trước khi đề nổ máy nhằm mục đích gì?",
+    options: [
+      "Kiểm tra dấu phối khí chuẩn và không va chạm xupáp – pít-tông",
+      "Sạc đầy bình ắc quy",
+      "Xả hết nhớt cũ",
+      "Kiểm tra áp suất lốp"
+    ],
+    answer: 0,
+    hint: "Bước kiểm tra cơ khí an toàn cuối cùng trước khi khởi động.",
+    explain: "Quay tay 2 vòng giúp phát hiện sớm kẹt cứng hoặc va chạm cơ khí trước khi có lực đề/nổ máy.",
+    theory: "<strong>Kiểm tra an toàn trước khởi động:</strong> Luôn quay trục khuỷu bằng tay đủ 2 vòng (720°) để kiểm tra dấu phối khí và chắc chắn không bị va chạm xupáp – pít-tông."
+  }
+];
+
+let deck = [];
+let current = 0;
+let score = 0;
+let streak = 0;
+let maxStreak = 0;
+let correctCount = 0;
+let w1Correct = 0, w1Total = 0;
+let w2Correct = 0, w2Total = 0;
+let timer = null;
+let timeLeft = 30;
+let answered = false;
+let used5050 = false;
+let usedHint = false;
+let playerName = "Đội Kỹ Thuật";
+let playerClass = "";
+
+function openTheoryScreen() {
+  clearInterval(timer);
+  document.getElementById("startScreen").style.display = "none";
+  document.getElementById("gameScreen").style.display = "none";
+  document.getElementById("endScreen").style.display = "none";
+  document.getElementById("theoryScreen").style.display = "block";
+}
+
+function backToStart() {
+  document.getElementById("theoryScreen").style.display = "none";
+  document.getElementById("startScreen").style.display = "block";
+}
+
+function switchTab(idx) {
+  document.querySelectorAll(".tab-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
+  document.querySelectorAll(".theory-panel").forEach((p, i) => p.classList.toggle("active", i === idx));
+}
+
+function openQuickTheory() {
+  const q = deck[current];
+  document.getElementById("quickModalBody").innerHTML = q.theory;
+  document.getElementById("quickModal").style.display = "flex";
+}
+
+function closeQuickTheory() {
+  document.getElementById("quickModal").style.display = "none";
+}
+
+function startGame() {
+  const n = document.getElementById("playerName").value.trim();
+  const c = document.getElementById("playerClass").value.trim();
+  const mode = document.getElementById("modeSelect").value;
+  playerName = n || "Đội Kỹ Thuật";
+  playerClass = c ? ` (${c})` : "";
+
+  if (mode === "w1") deck = allQuestions.filter(q => q.week === "w1");
+  else if (mode === "w2") deck = allQuestions.filter(q => q.week === "w2");
+  else deck = [...allQuestions];
+
+  current = 0; score = 0; streak = 0; maxStreak = 0; correctCount = 0;
+  w1Correct = 0; w1Total = 0; w2Correct = 0; w2Total = 0;
+  used5050 = false; usedHint = false;
+
+  document.getElementById("startScreen").style.display = "none";
+  document.getElementById("theoryScreen").style.display = "none";
+  document.getElementById("endScreen").style.display = "none";
+  document.getElementById("gameScreen").style.display = "block";
+  document.getElementById("hudName").textContent = playerName + playerClass;
+
+  loadQuestion();
+}
+
+function loadQuestion() {
+  answered = false;
+  clearInterval(timer);
+  timeLeft = 30;
+
+  const q = deck[current];
+  document.getElementById("hudQ").textContent = `${current + 1}/${deck.length}`;
+  document.getElementById("hudScore").textContent = score;
+  document.getElementById("hudStreak").textContent = streak;
+  document.getElementById("roundTag").textContent = q.round;
+  document.getElementById("questionText").textContent = q.q;
+  document.getElementById("progressFill").style.width = `${(current / deck.length) * 100}%`;
+
+  const hintBox = document.getElementById("hintBox");
+  hintBox.style.display = "none";
+  hintBox.textContent = "💡 Gợi ý Thợ cả: " + q.hint;
+
+  const fb = document.getElementById("feedbackBox");
+  fb.style.display = "none";
+  fb.className = "feedback-box";
+
+  const nextBtn = document.getElementById("nextBtn");
+  nextBtn.style.display = "none";
+  nextBtn.textContent = current === deck.length - 1 ? "🏆 Xem kết quả" : "Câu tiếp theo ➡";
+
+  const grid = document.getElementById("optionsGrid");
+  grid.innerHTML = "";
+  const letters = ["A", "B", "C", "D"];
+  q.options.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.id = `opt-${idx}`;
+    btn.innerHTML = `<span class="opt-key">${letters[idx]}</span><span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(idx);
+    grid.appendChild(btn);
+  });
+
+  document.getElementById("btn5050").disabled = used5050;
+  document.getElementById("btnHint").disabled = usedHint;
+
+  updateTimerUI();
+  timer = setInterval(() => {
+    timeLeft--;
+    updateTimerUI();
+    if (timeLeft <= 0) {
+      clearInterval(timer);
+      timeOut();
+    }
+  }, 1000);
+}
+
+function updateTimerUI() {
+  const el = document.getElementById("hudTimer");
+  el.textContent = `⏱ ${timeLeft}s`;
+  el.className = timeLeft <= 7 ? "hud-item timer danger" : "hud-item timer";
+}
+
+function use5050() {
+  if (used5050 || answered) return;
+  used5050 = true;
+  document.getElementById("btn5050").disabled = true;
+  const q = deck[current];
+  const wrongs = [0, 1, 2, 3].filter(i => i !== q.answer).sort(() => Math.random() - 0.5);
+  wrongs.slice(0, 2).forEach(i => document.getElementById(`opt-${i}`).classList.add("hidden-opt"));
+}
+
+function useHint() {
+  if (usedHint || answered) return;
+  usedHint = true;
+  document.getElementById("btnHint").disabled = true;
+  document.getElementById("hintBox").style.display = "block";
+}
+
+function recordWeek(q, isCorrect) {
+  if (q.week === "w1") { w1Total++; if (isCorrect) w1Correct++; }
+  else { w2Total++; if (isCorrect) w2Correct++; }
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+  clearInterval(timer);
+
+  const q = deck[current];
+  const fb = document.getElementById("feedbackBox");
+  document.querySelectorAll(".option-btn").forEach(b => b.disabled = true);
+
+  if (idx === q.answer) {
+    document.getElementById(`opt-${idx}`).classList.add("correct");
+    correctCount++;
+    recordWeek(q, true);
+    streak++;
+    if (streak > maxStreak) maxStreak = streak;
+    const gained = 100 + timeLeft * 2 + (streak >= 2 ? streak * 10 : 0);
+    score += gained;
+    fb.className = "feedback-box ok";
+    fb.innerHTML = `✅ <strong>Chính xác! (+${gained} điểm)</strong><br>${q.explain}`;
+  } else {
+    document.getElementById(`opt-${idx}`).classList.add("wrong");
+    document.getElementById(`opt-${q.answer}`).classList.add("correct");
+    recordWeek(q, false);
+    streak = 0;
+    fb.className = "feedback-box bad";
+    fb.innerHTML = `❌ <strong>Chưa chính xác!</strong><br>${q.explain}`;
+  }
+
+  document.getElementById("hudScore").textContent = score;
+  document.getElementById("hudStreak").textContent = streak;
+  fb.style.display = "block";
+  document.getElementById("nextBtn").style.display = "inline-block";
+}
+
+function timeOut() {
+  if (answered) return;
+  answered = true;
+  const q = deck[current];
+  document.querySelectorAll(".option-btn").forEach(b => b.disabled = true);
+  document.getElementById(`opt-${q.answer}`).classList.add("correct");
+  recordWeek(q, false);
+  streak = 0;
+  document.getElementById("hudStreak").textContent = streak;
+
+  const fb = document.getElementById("feedbackBox");
+  fb.className = "feedback-box bad";
+  fb.innerHTML = `⏰ <strong>Hết giờ!</strong><br>${q.explain}`;
+  fb.style.display = "block";
+  document.getElementById("nextBtn").style.display = "inline-block";
+}
+
+function nextQuestion() {
+  current++;
+  if (current < deck.length) loadQuestion();
+  else showEndScreen();
+}
+
+function showEndScreen() {
+  document.getElementById("gameScreen").style.display = "none";
+  document.getElementById("endScreen").style.display = "block";
+  document.getElementById("progressFill").style.width = "100%";
+
+  document.getElementById("endPlayerInfo").textContent = `${playerName}${playerClass}`;
+  document.getElementById("finalScore").textContent = `${score} điểm`;
+  document.getElementById("statCorrect").textContent = `${correctCount}/${deck.length}`;
+  const pct = Math.round((correctCount / deck.length) * 100);
+  document.getElementById("statAccuracy").textContent = `${pct}%`;
+  document.getElementById("statMaxStreak").textContent = maxStreak;
+
+  let rank = "Thợ học việc chăm chỉ";
+  if (pct >= 90) rank = "🏆 Kỹ sư Trưởng Xuất Sắc!";
+  else if (pct >= 75) rank = "🥇 Thợ Giỏi Xưởng Thực Hành";
+  else if (pct >= 50) rank = "🥈 Kỹ Thuật Viên Triển Vọng";
+  document.getElementById("rankBadge").textContent = rank;
+
+  let lines = [];
+  if (w1Total > 0) lines.push(`• Nhiệm vụ Tuần 1: <strong>${w1Correct}/${w1Total}</strong> câu đúng`);
+  if (w2Total > 0) lines.push(`• Nhiệm vụ Tuần 2: <strong>${w2Correct}/${w2Total}</strong> câu đúng`);
+  document.getElementById("breakdownBox").innerHTML = "<strong>Tổng kết theo tuần:</strong><br>" + lines.join("<br>");
+}
+</script>
+</body>
+</html>
